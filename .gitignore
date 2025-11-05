@@ -1,0 +1,25 @@
+#Arquivos e pastas de log
+*.log
+pycache/
+*.pyc
+
+# Ambientes virtuais
+
+.venv/
+venv/
+env/
+
+# Configurações de IDEs
+
+.vscode/
+.idea/
+
+# Arquivos do sistema
+
+.DS_Store
+Thumbs.db
+
+# Arquivos organizados
+
+organizador/*/
+!organizador/processador.py
