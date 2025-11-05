@@ -1,5 +1,6 @@
 from pathlib import Path
 import shutil
+from datetime import datetime
 
 def le_pasta():
     extensoes = []
@@ -25,7 +26,17 @@ def mover_arquivos():
         pasta_destino = Path(rf'C:\Users\emerson.nascimento\Desktop\Projetos\Estudos\organizador_de_arquivos\organizador\{nome_pasta}')
         shutil.move(arquivo, pasta_destino)
         n_organizados += 1
+        loggar(arquivo.name, pasta_destino)
     print(f'Número de arquivos organizados: {n_organizados}')
+
+def loggar(nome_arquivo, destino_arquivo):
+    agora = datetime.now() 
+    agora_str = agora.strftime("%d-%m-%Y %H:%M:%S")
+
+    with(open (r'C:\Users\emerson.nascimento\Desktop\Projetos\Estudos\organizador_de_arquivos\organizador\log.txt', 'a', encoding='utf-8')) as arquivo:
+        arquivo.write(f'O arquivo {nome_arquivo} está indo para a pasta {destino_arquivo} | Horário: ')
+        arquivo.write(f'{agora_str}\n')
+
 
 le_pasta()
 mover_arquivos()
